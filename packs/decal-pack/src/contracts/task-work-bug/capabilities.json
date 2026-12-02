@@ -35,6 +35,10 @@
       "contract": "v27",
       "entry": "task-version-policy.mjs"
     },
+    "check-registration-authority-policy": {
+      "contract": "v30",
+      "entry": "registration-policy.mjs"
+    },
     "acquire-registration-lock": {
       "contract": "v15",
       "entry": "registration-lock.mjs",

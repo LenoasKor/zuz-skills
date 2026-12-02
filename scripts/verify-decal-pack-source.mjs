@@ -25,11 +25,14 @@ try { await (await import("../packs/decal-pack/src/contracts/task-work-bug/v28/v
 catch (error) { failures.push(`Work item lifecycle v28 contract: ${error.code ?? error.message}`); }
 try { await (await import("../packs/decal-pack/src/contracts/task-work-bug/v29/verify-contract.mjs")).verifyContract(); }
 catch (error) { failures.push(`Work item bookkeeping v29 contract: ${error.code ?? error.message}`); }
+try { await (await import("../packs/decal-pack/src/contracts/task-work-bug/v30/verify-contract.mjs")).verifyContract(); }
+catch (error) { failures.push(`Registration authority policy v30 contract: ${error.code ?? error.message}`); }
 const capabilityTable = JSON.parse(await readFile(new URL("../packs/decal-pack/src/contracts/task-work-bug/capabilities.json", import.meta.url), "utf8"));
 for (const name of ["register-via-authority", "detect-authority"]) {
   if (capabilityTable.capabilities?.[name]?.contract !== "v24" || capabilityTable.capabilities?.[name]?.platformContracts) failures.push(`${name} must use task-work-bug/v24 on every platform`);
 }
 if (capabilityTable.capabilities?.["check-task-version-policy"]?.contract !== "v27" || capabilityTable.capabilities?.["check-task-version-policy"]?.platformContracts) failures.push("check-task-version-policy must use task-work-bug/v27 on every platform");
+if (capabilityTable.capabilities?.["check-registration-authority-policy"]?.contract !== "v30" || capabilityTable.capabilities?.["check-registration-authority-policy"]?.platformContracts) failures.push("check-registration-authority-policy must use task-work-bug/v30 on every platform");
 const semver = /^[0-9]+\.[0-9]+\.[0-9]+$/;
 const policy = JSON.parse(await readFile(new URL("../packs/decal-pack/src/project-skill-pack-policy.json", import.meta.url), "utf8"));
 

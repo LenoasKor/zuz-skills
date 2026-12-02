@@ -1,0 +1,13 @@
+{
+  "schema": "zuz.its.portable-registration-policy/v30",
+  "entry": "registration-policy.mjs",
+  "scope": "portable-registration-write-routing",
+  "policyPath": "config/its-authority.json",
+  "policySchema": "decal.its-authority-policy/v1",
+  "authorityRoots": ["requested-worktree", "canonical-record-worktree"],
+  "unavailablePolicy": "reject",
+  "pairedDevice": "delegate",
+  "unpairedSharedProject": "reject-unless-saved-authority-owns-project",
+  "writes": false,
+  "nativeFallback": false
+}

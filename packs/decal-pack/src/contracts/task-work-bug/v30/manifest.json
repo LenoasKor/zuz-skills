@@ -1,0 +1,9 @@
+{
+  "schema": "decal.task-work-bug.fixture-manifest/v30",
+  "files": {
+    "README.md": "b1b0dd0f4a0568ef959bc0f205ac27050f76fb81cbf577e428406fe47992567c",
+    "contract.json": "a877cc32404d127ea6945be94259207590cd7848fa6ea46bfa4c063acd2c728b",
+    "registration-policy.mjs": "e9e6add92c69cae95d88619d30c61927a84087c981a1ef4391cf32ccffe54200",
+    "verify-contract.mjs": "57c2158d72b3c4c483b989cfa85a5eb9e9026e6f992d5857257f956fa16f160b"
+  }
+}

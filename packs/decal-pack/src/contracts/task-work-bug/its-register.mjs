@@ -7,6 +7,7 @@
 // unavailable the entry stops instead of registering locally, because a local number could collide with another device.
 // A project that is not paired but whose authority answers on the local network from another device is stopped too
 // (`pairing_required`): the device must pair first, otherwise it would silently issue a colliding number.
+// A declared shared issuance policy applies even if no authority is discoverable.
 // An approved pairing that waits for local confirmation is not a pairing: it is stopped the same way and is never used.
 // A project that declares which version impacts its build can read has a Task outside them refused (`unreadable_task_version_impact`).
 // `staged_changes_present` from a contract's unlocked preview can be another registration between its add and commit, so it is confirmed before it is reported.
@@ -33,11 +34,11 @@ function refusedWith(text, ...codes) {
 }
 /** Runs the attempt again while it is refused with one of the codes, then returns the last answer. */
 async function retryWhileRefused(attempt, ...codes) {
-  let answer = attempt();
+  let answer = await attempt();
   for (const pause of RETRY_MS) {
     if (!refusedWith(answer.stdout, ...codes)) break;
     await new Promise((settle) => setTimeout(settle, pause));
-    answer = attempt();
+    answer = await attempt();
   }
   return answer;
 }
@@ -135,8 +136,42 @@ if (kind === "task" && Object.hasOwn(table, "check-task-version-policy")) {
     stop(code, detail);
   }
 }
-// lstat, not exists: a link to nothing still counts as paired here, so the client refuses it instead of a local number being issued.
-const paired = lstatSync(path.join(root, ".decal", "its-lan-client.json"), { throwIfNoEntry: false }) !== undefined;
+const policyCapability = "check-registration-authority-policy";
+const clientPath = Object.hasOwn(table, "register-via-authority") ? `contracts/task-work-bug/${table["register-via-authority"].contract}/lan-client.mjs` : "lan-client.mjs";
+
+async function loadWritePolicy() {
+  const { registrationDecision } = await import(pathToFileURL(resolve(table, policyCapability, "its_authority_policy_unavailable")).href);
+  const home = process.env.DECAL_ITS_HOME || path.join(os.homedir(), ".decal", "its-authority");
+  const mainResolver = pathToFileURL(resolve(table, "resolve-main-authority", "its_authority_policy_unavailable")).href;
+  const { resolveMainAuthorityRoot } = await import(mainResolver);
+  return () => registrationDecision(root, home, async (requested) => (await resolveMainAuthorityRoot(requested)).authorityRoot);
+}
+
+function checkWritePolicy(decision) {
+  if (decision.route === "record_root_unavailable") stop(decision.code);
+  if (decision.route === "policy_unavailable") {
+    stop("its_authority_policy_unavailable", {
+      next: "The shared project policy could not be read or validated. Restore the approved policy and retry with the same digest.",
+    });
+  }
+  if (decision.route === "pairing_required") {
+    stop("authority_not_found", {
+      next: `Pair this device with the project’s ITS authority before retrying with the same digest: node ${clientPath} pair --root .`,
+    });
+  }
+  if (decision.route === "pending_pairing") {
+    const waiting = pendingPairing(decision.root);
+    stop("pairing_required", {
+      reason: "pairing_awaiting_local_confirmation",
+      ...(waiting ? { authority: { label: waiting.authorityLabel, address: waiting.host } } : {}),
+      next: `Ask the user whether the main device showed an approval card with the check code, then run ${clientPath} pair-confirm --sas CODE with the code the user reports, or pair-cancel if no card appeared or the code differs. Nothing was registered.`,
+    });
+  }
+}
+
+const decideWriteRoute = write ? await loadWritePolicy() : null;
+const writeRoute = decideWriteRoute ? await decideWriteRoute() : null;
+if (writeRoute) checkWritePolicy(writeRoute);
 
 /** A pairing the authority approved but this device has not confirmed yet. It proves an authority was just seen, and nothing else. */
 function pendingPairing(projectRoot) {
@@ -146,16 +181,14 @@ function pendingPairing(projectRoot) {
     return Date.parse(value.expiresAt) > Date.now() ? value : null;
   } catch { return null; }
 }
-const clientPath = Object.hasOwn(table, "register-via-authority") ? `contracts/task-work-bug/${table["register-via-authority"].contract}/lan-client.mjs` : "lan-client.mjs";
-
-if (write && paired) {
+if (writeRoute?.route === "delegate") {
   const digest = args.get("--approved-digest");
   if (typeof digest !== "string") stop("usage_error", { reason: "approved_digest_required" });
   // resolve() ends the process on failure, so a client that is missing or fails verification never falls back to a local number.
   const client = resolve(table, "register-via-authority", "authority_client_unavailable");
   // This device cannot take the authority's lock, so a short wait decides. A change that stays staged is still refused.
   const delegated = await retryWhileRefused(
-    () => spawnSync(process.execPath, [client, "register", "--root", root, "--intent", path.resolve(intentFile), "--approved-digest", digest], { encoding: "utf8" }),
+    () => spawnSync(process.execPath, [client, "register", "--root", writeRoute.root, "--intent", path.resolve(intentFile), "--approved-digest", digest], { encoding: "utf8" }),
     STAGED, UNSAFE_LOCK, OWNER_GONE,
   );
   const line = lastLine(delegated.stdout);
@@ -186,15 +219,7 @@ async function authorityElsewhere(projectRoot) {
   return answers.find((answer) => !own.has(answer.address)) ?? null;
 }
 
-if (write && !paired) {
-  const waiting = pendingPairing(root);
-  if (waiting) {
-    stop("pairing_required", {
-      reason: "pairing_awaiting_local_confirmation",
-      authority: { label: waiting.authorityLabel, address: waiting.host },
-      next: `Ask the user whether the main device showed an approval card with the check code, then run ${clientPath} pair-confirm --sas CODE with the code the user reports, or pair-cancel if no card appeared or the code differs. Nothing was registered.`,
-    });
-  }
+if (writeRoute?.route === "local") {
   const other = await authorityElsewhere(root);
   if (other) {
     stop("pairing_required", {
@@ -230,7 +255,12 @@ if (dryRun) {
   shown = runBroker();
   if (refusedWith(shown.stdout, STAGED)) shown = await underRegistrationLock(runBroker) ?? shown;
 } else {
-  shown = await retryWhileRefused(runBroker, UNSAFE_LOCK, OWNER_GONE);
+  shown = await retryWhileRefused(async () => {
+    const route = await decideWriteRoute();
+    checkWritePolicy(route);
+    if (route.route !== "local") stop("registration_route_changed", { next: "Retry through the registration entry to use the current pairing." });
+    return runBroker();
+  }, UNSAFE_LOCK, OWNER_GONE);
 }
 process.stderr.write(shown.stderr ?? "");
 process.stdout.write(shown.stdout ?? "");
