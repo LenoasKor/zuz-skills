@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "packId": "decal-project-pack",
-  "packVersion": "3.14.5",
+  "packVersion": "3.14.6",
   "zuzItsContract": "zuz.its/v3",
   "packInstallation": {
     "schemaVersion": 3,
@@ -44,7 +44,7 @@
     "decal-build": "0.3.3",
     "decal-deploy": "0.3.2",
     "decal-debug": "0.3.0",
-    "decal-task": "1.21.1",
+    "decal-task": "1.21.2",
     "decal-work": "1.16.1",
     "decal-bug": "1.16.1",
     "decal-incident": "1.8.2",

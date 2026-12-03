@@ -2,7 +2,7 @@
 name: decal-task
 description: Register and manage Decal/Jig Task records for new features or broad product changes. Use when the user asks to create, plan, update, complete, or settle a Task.
 metadata:
-  version: "1.21.1"
+  version: "1.21.2"
   portable: true
 ---
 
@@ -30,8 +30,10 @@ Within the requested repository and task scope, an explicit user or repository a
 may authorize registration, factual Task updates and ordinary isolated commits without another
 approval question. Recheck the source revision, exact write-set and authority; preserve unrelated work.
 Dry-run digests bind the same validated input, not an invented user click. Without applicable authority,
-obtain it. This does not authorize another repository, registry initialization, installation, changed
-scope, lifecycle completion, Smoke facts, version settlement, push, merge or deployment.
+obtain it. This does not authorize another repository, portable registry initialization, installation,
+changed scope, lifecycle completion, Smoke facts, version settlement, push, merge or deployment.
+In a Decal-owned session the Host creates a missing Task registry as part of the first Task
+registration; that registration needs no separate initialization approval or user step.
 
 Use policy-authorized Native receipts directly. If an older host only offers a pending candidate,
 use the common interaction panel and its existing grant; never bypass Native through direct files or
@@ -44,7 +46,7 @@ verification, canonical receipt/commit and remaining work after every operation.
 1. Resolve the process working directory and, in Git repositories, `git rev-parse --show-toplevel`. Read the repository instructions from that resolved root only.
 2. Compare the repository product identity in its instructions or manifest with any project, product, or repository named by the user. If they differ, or the target identity cannot be proven, stop before reading a Task registry or changing files. Report the mismatch and ask the user to open or start a task in the intended repository.
 3. Treat Decal as the distributor and possible contract source, not as the owner of every installed project's work records. Never switch to the Decal repository or another upstream source merely because it owns a contract. Multiple repositories are in scope only when the user explicitly includes each one and each root is independently verified.
-4. Locate the canonical registry inside the verified target root. Prefer `docs/tasks/index.md`; use `docs/slices/index.md` only when a complete legacy registry exists. If neither registry exists, report `initialization-required`; if only part of either registry exists or both claim to be canonical, stop and report the conflict.
+4. Locate the canonical registry inside the verified target root. Prefer `docs/tasks/index.md`; use `docs/slices/index.md` only when a complete legacy registry exists. If neither registry exists, a Decal-owned session continues to the advertised Task registration capability, whose Host creates the registry with the first registration; outside Decal, report `initialization-required`. If only part of either registry exists or both claim to be canonical, stop and report the conflict.
 5. Require the repository-approved authoring profile and its pinned contract manifests. For the standard Project Pack this is `contracts/task-work-bug/v1` through `v10`; a repository-owned adapter is valid only when the repository instructions explicitly name it and it preserves the pinned consumer contracts. If the required chain or profile is absent, modified, symlinked, or newer than the available validator, stop before writing and request the repository's prescribed Pack or authoring update. Never infer a Task schema from the existing index alone.
 6. Registration and shared-registry changes require the full verified profile validator (`node contracts/task-work-bug/v4/validate-task-index.mjs --root .`). For append-only factual Task evidence, a project adopting v13 may use `contracts/task-work-bug/v13/task-body.mjs` with its portable profile, or its explicitly registered repository adapter. That path validates target identity/revision/schema and registry identity, preserving structural fields and unknown content without reading unrelated document bodies. Never skip a failing validator without that supported path. Missing or ambiguous registry, duplicate IDs and unsafe target paths still block the affected write. A state/index change uses the canonical lifecycle engine and its required consistency checks.
 7. Search existing records before reserving an ID. Preserve unknown fields and user-authored sections.
