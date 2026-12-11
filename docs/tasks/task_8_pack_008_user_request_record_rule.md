@@ -84,3 +84,9 @@ Source commit `d9304466c655ad4229514026958d62044c5539c2`(main 병합 commit, tre
 
 annotated tag `decal-pack-v3.15.0` → `d930446`, main과 tag push. GitHub Release `Decal Pack 3.15.0`에 manifest·`.zuz-pack.json`을 올리고 내려받은 두 파일의 SHA-256이 위 값과 같음을 확인했다. Store 공개(skills.zuz.dev), 데칼 내장 동기화, 다른 소비 프로젝트 갱신은 이 작업에서 하지 않았다. 상태 전이(in_progress·development_complete)는 별도 승인 뒤 진행한다.
 
+
+## Store 공개·데칼 동기화 영수증 · 2026-12-11
+
+Store(skills.zuz.dev) 후보 `candidate-ebdf24cb-4cd8-411c-b2dc-69e6d301fd34`를 tag로 준비하고 세션 AI 검수(`ai-review-2eff64c7-f66e-4d16-a1a3-820ee4987ec0`, Claude 세션 2583df82, 판정 passed)를 등록했다. 28개 묶음 382개 항목을 재조립해 파일별 SHA-256이 증거와 모두 일치했고, 378개 고유 경로 통합 해시가 GitHub Release 패키지와 같았다. 직전 공개판 3.14.6 대비 바뀐 7개 파일은 전문을 읽었고, 나머지 371개는 바이트 동일을 해시로 확인했다. 사용자가 최종 공개 승인을 눌러 release `decal-project-pack-r34`(packVersion 3.15.0, source `d9304466`)가 공개됐다.
+
+데칼(Tool_AgentStudio) main에 3.15.0 스냅샷을 동기화했다(`e9313f5ac`, 병합 `6fe42ce1b`, push 전). 다른 소비 프로젝트 갱신은 하지 않았다.
