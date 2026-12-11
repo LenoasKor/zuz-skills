@@ -2,7 +2,7 @@
 name: decal-incident
 description: Register and manage zuz ITS Incident tickets for real service interruption or quality degradation.
 metadata:
-  version: "1.8.2"
+  version: "1.9.0"
   portable: true
 ---
 
@@ -46,7 +46,7 @@ Incident is a zuz ITS Issue with its own stable `INC-###` namespace and canonica
 1. Resolve and verify the current Git root and repository identity.
 2. Read repository instructions, `contracts/zuz-its/v3` for identity and read compatibility, and the installed `contracts/zuz-its/v5` transition profile when present. Preserve published v1–v3 bytes as immutable compatibility inputs.
 3. Preserve existing zuz ITS records and search current Incident records before reserving an ID.
-4. Capture the observed impact, affected services, occurrence and detection times, classification tags, response state, and evidence.
+4. Capture the observed impact, affected services, occurrence and detection times, classification tags, response state, and evidence. Keep the user's request text verbatim with its date in a `## 사용자 요청` body section, and append requests or decisions the user adds or changes later there without deleting earlier text, as the `사용자 요청 원문` rule of `contracts/its-tracking-policy.md` describes.
 5. Preserve unrelated dirty files and reject symlink, path escape, duplicate identity, or stale revision targets.
 
 ## Portable writer

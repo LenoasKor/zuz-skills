@@ -56,10 +56,10 @@ Registration Intent: zuz-pack-user-request-record-20261211:user_request_record
 
 ## 완료 기준
 
-- [ ] `its-tracking-policy.md`에 사용자 요청 원문 규칙 bullet 추가.
-- [ ] `its-entry-guidance.md`가 길이 제한 안에서 기록 작성 시에도 정책을 읽도록 안내.
-- [ ] Task·Work·Bug·Incident 스킬의 등록 내용 안내에 짧은 지시 추가, 스킬·모듈·Pack version과 minimumCompatible 갱신.
-- [ ] `npm run verify:source`, `npm test`, `git diff --check` 통과.
+- [x] `its-tracking-policy.md`에 사용자 요청 원문 규칙 bullet 추가.
+- [x] `its-entry-guidance.md`가 길이 제한 안에서 기록 작성 시에도 정책을 읽도록 안내.
+- [x] Task·Work·Bug·Incident 스킬의 등록 내용 안내에 짧은 지시 추가, 스킬·모듈·Pack version과 minimumCompatible 갱신.
+- [x] `npm run verify:source`, `npm test`, `git diff --check` 통과.
 - [ ] main 병합, tag, push, GitHub Release asset 업로드와 해시 대조.
 
 ## Remote parity
@@ -69,3 +69,12 @@ not-applicable: UI 없는 Pack 원본이며 모든 공급자에 같은 bytes를 
 ## App.tsx 영향 계획
 
 해당 없음.
+
+## 구현 기록 · 2026-12-11
+
+- Pack 3.15.0 / zuz-its module 1.12.0: `its-tracking-policy.md`에 `사용자 요청 원문` bullet을 추가했다(최초 요청 원문 인용, 여러 기록 묶음, 작업 중 요청·결정 덧붙임과 요약·범위 동시 갱신, 진행 지시 제외와 `[생략: 이유]`, 추정 금지 보강).
+- `its-entry-guidance.md`(프로젝트 AGENTS·CLAUDE 관리 구획으로 설치되는 짧은 입구)에 한 문장과 읽기 조건을 더했다. 649자로 700자 제한 안이다.
+- decal-task 1.22.0, decal-work 1.17.0, decal-bug 1.17.0, decal-incident 1.9.0: 등록 내용 안내 끝에 같은 짧은 지시를 넣고 minimumCompatible을 함께 올렸다. its-guides 상세 본문과 versioned 계약 bytes는 바꾸지 않았다.
+- 정책·입구·네 스킬에 규칙이 남아 있는지 `tests/conditional-guidance.test.mjs`에 검사를 추가했다.
+- 검증: `npm run verify:source` 통과(31 skills, 4 modules), `npm test` 356개 중 352 통과·4 조건부 skip·0 실패, `git diff --check` 통과.
+

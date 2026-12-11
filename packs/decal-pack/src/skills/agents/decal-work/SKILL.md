@@ -2,7 +2,7 @@
 name: decal-work
 description: Register and manage a bounded Work item when independent tracking is needed or explicitly requested. First check small-change exemptions and existing records; commit, push, and verification steps alone do not need Work.
 metadata:
-  version: "1.16.1"
+  version: "1.17.0"
   portable: true
 ---
 
@@ -58,7 +58,7 @@ verification, canonical receipt/commit and remaining work after every operation.
 
 Use Work for a bounded improvement that is not an observed product defect: wording or style adjustments, small refactors, focused test or documentation reinforcement, and other finite execution units. Link an existing parent Task through `taskRefs` when applicable. Do not use Work to hide a broad feature or a defect with an independently testable cause.
 
-When a new record is required by the tracking decision, register before implementation with observed context, desired outcome, completion criteria, expected write-set, version/Remote impact, release mode, and parent Task references.
+When a new record is required by the tracking decision, register before implementation with observed context, desired outcome, completion criteria, expected write-set, version/Remote impact, release mode, and parent Task references. Keep the user's request text verbatim with its date in a `## 사용자 요청` body section, and append requests or decisions the user adds or changes later there without deleting earlier text, as the `사용자 요청 원문` rule of `contracts/its-tracking-policy.md` describes.
 
 Before registering another Work, inspect the active work, open Work records under the same parent Task, and same-day records. If the goal, acceptance criteria, and release/settlement unit are shared, append the new step and evidence to the existing ID after source-revision recheck. The date alone is not a merge rule. A distinct outcome or release unit needs a separate linked record; preserve already issued duplicate IDs and their relationship instead of deleting or recycling them. State the checked IDs and reuse/separation reason in a new candidate.
 
