@@ -60,7 +60,7 @@ Registration Intent: zuz-pack-user-request-record-20261211:user_request_record
 - [x] `its-entry-guidance.md`가 길이 제한 안에서 기록 작성 시에도 정책을 읽도록 안내.
 - [x] Task·Work·Bug·Incident 스킬의 등록 내용 안내에 짧은 지시 추가, 스킬·모듈·Pack version과 minimumCompatible 갱신.
 - [x] `npm run verify:source`, `npm test`, `git diff --check` 통과.
-- [ ] main 병합, tag, push, GitHub Release asset 업로드와 해시 대조.
+- [x] main 병합, tag, push, GitHub Release asset 업로드와 해시 대조.
 
 ## Remote parity
 
@@ -77,4 +77,10 @@ not-applicable: UI 없는 Pack 원본이며 모든 공급자에 같은 bytes를 
 - decal-task 1.22.0, decal-work 1.17.0, decal-bug 1.17.0, decal-incident 1.9.0: 등록 내용 안내 끝에 같은 짧은 지시를 넣고 minimumCompatible을 함께 올렸다. its-guides 상세 본문과 versioned 계약 bytes는 바꾸지 않았다.
 - 정책·입구·네 스킬에 규칙이 남아 있는지 `tests/conditional-guidance.test.mjs`에 검사를 추가했다.
 - 검증: `npm run verify:source` 통과(31 skills, 4 modules), `npm test` 356개 중 352 통과·4 조건부 skip·0 실패, `git diff --check` 통과.
+
+## Pack 빌드·발행 영수증 · 2026-12-11
+
+Source commit `d9304466c655ad4229514026958d62044c5539c2`(main 병합 commit, tree는 2e15b2d와 같음), Pack 3.15.0, 31 skills / 378 files. 같은 소스로 두 번 빌드해 해시가 같았다: manifest identity `2821ddd086fdc835543ce2b86db94ba935da644d531baaf3022afb71e9d30d77`, manifest file `eb22b858e8c45bff214442a61fff949951b4d7696c6a673575e1ee382c1aea00`, package `2c54994433cbde24ccbe2f1b95a69c97c493c3749c0f89174217ca295fbca6bc`.
+
+annotated tag `decal-pack-v3.15.0` → `d930446`, main과 tag push. GitHub Release `Decal Pack 3.15.0`에 manifest·`.zuz-pack.json`을 올리고 내려받은 두 파일의 SHA-256이 위 값과 같음을 확인했다. Store 공개(skills.zuz.dev), 데칼 내장 동기화, 다른 소비 프로젝트 갱신은 이 작업에서 하지 않았다. 상태 전이(in_progress·development_complete)는 별도 승인 뒤 진행한다.
 
