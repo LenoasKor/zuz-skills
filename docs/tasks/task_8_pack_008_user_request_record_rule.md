@@ -1,0 +1,71 @@
+# Task 8 · Pack · 008 — Pack 008 — 기록에 사용자 요청 원문과 작업 중 바뀐 요청을 남기는 규칙
+
+상태: planned
+
+Task Category: pack
+
+Category Index: 008
+
+Index Priority: P0 active
+
+Index Areas: Decal Pack, ITS policy, ITS skills
+
+Index Summary: Pack 설치 프로젝트의 AI가 기록을 시작한 사용자 요청 원문과 작업 중 더하거나 바꾼 요청을 같은 기록에 남기게 합니다.
+
+Version Impact: none
+
+Version Applied: pending
+
+Remote Version Impact: none
+
+Remote Version Applied: not-required
+
+Registration Intent: zuz-pack-user-request-record-20261211:user_request_record
+
+## Context Budget
+
+- 필수: CLAUDE.md, docs/decal-pack-release-guide.md, packs/decal-pack/pack.source.json, packs/decal-pack/src/contracts/its-tracking-policy.md, packs/decal-pack/src/contracts/its-entry-guidance.md.
+- 조건부: packs/decal-pack/src/skills/agents/decal-task·decal-work·decal-bug·decal-incident/SKILL.md, packs/decal-pack/src/project-skill-pack-policy.json, tests/decal-pack-source.test.mjs, tests/conditional-guidance.test.mjs.
+- 제외: 발행된 versioned 계약 bytes, its-guides 상세 본문, 이 저장소의 설치 사본(skills/, .claude/, .agents/, contracts/), 다른 프로젝트 설치.
+
+## 사용자 요약
+
+```zuz-its-context
+{
+  "schemaVersion": 1,
+  "reason": "기록의 네 항목은 요청을 풀어 쓴 것이라 사용자가 실제로 한 말과 작업 중 바뀐 요청이 남지 않습니다. 데칼에는 이 규칙이 생겼지만 Pack을 설치한 다른 프로젝트에는 아직 없습니다.",
+  "goal": "Pack을 설치한 모든 프로젝트의 AI가 기록 본문에 사용자 요청 원문과 작업 중 바뀐 요청을 날짜와 함께 남깁니다.",
+  "completion": "- 등록 판단 정본에 사용자 요청 원문 규칙을 짧게 추가합니다.\n- 짧은 입구와 Task·Work·Bug·Incident 스킬이 그 규칙을 가리킵니다.\n- source 검증·전체 테스트를 통과하고 새 Pack tag와 GitHub Release를 만듭니다.",
+  "nextAction": "worktree에서 정책·입구·스킬을 고치고 검증한 뒤 main 병합, tag, GitHub Release를 만듭니다."
+}
+```
+
+## 사용자 요청
+
+- 2026-12-11 (데칼 세션이 전달한 사용자 원문)
+
+> 데칼 ITS도 데칼팩 배포 해야합니다
+
+데칼에서 먼저 정한 규칙(데칼 main 9882655e5의 `docs/its-writing-guide.md` `사용자 요청 원문과 변경` 절)을 Pack에 넣어 배포해 달라는 요청이다.
+
+## 범위와 승인
+
+2026-12-11 사용자가 이 저장소의 등록, worktree 구현, 테스트, 커밋, main 병합, 새 `decal-pack-vX.Y.Z` tag, main·tag push, 이전과 같은 dist asset의 GitHub Release 생성을 승인했다. Store 공개(skills.zuz.dev)와 데칼 동기화, 다른 저장소 변경, branch·tag 삭제는 포함하지 않는다.
+
+규칙 내용: 기록을 시작한 분명한 사용자 요청은 본문 `## 사용자 요청`에 날짜와 함께 원문 인용으로 남기고 캡처·첨부에 대한 AI 설명과 구분한다. 여러 기록으로 나뉜 요청은 묶는 기록 하나에 원문 전체와 항목별 담당 표를 두고 나머지는 그 기록을 가리킨다. 작업 중 더하거나 바꾼 요청·결정은 같은 절에 날짜와 원문을 덧붙이고 앞선 원문은 지우지 않으며, 범위·완료 기준·다음 행동이 바뀌면 요약과 범위를 같은 변경에서 고친다. 독립 목표는 등록 판단에 따라 새 기록으로 나눈다. 진행 지시는 적지 않고 비밀값·개인정보·다른 사람 정보는 `[생략: 이유]`로 뺀다. 원문이 빠진 기록은 대화에 원문이 남아 있을 때만 보강하고 추정해 만들지 않는다.
+
+## 완료 기준
+
+- [ ] `its-tracking-policy.md`에 사용자 요청 원문 규칙 bullet 추가.
+- [ ] `its-entry-guidance.md`가 길이 제한 안에서 기록 작성 시에도 정책을 읽도록 안내.
+- [ ] Task·Work·Bug·Incident 스킬의 등록 내용 안내에 짧은 지시 추가, 스킬·모듈·Pack version과 minimumCompatible 갱신.
+- [ ] `npm run verify:source`, `npm test`, `git diff --check` 통과.
+- [ ] main 병합, tag, push, GitHub Release asset 업로드와 해시 대조.
+
+## Remote parity
+
+not-applicable: UI 없는 Pack 원본이며 모든 공급자에 같은 bytes를 설치한다.
+
+## App.tsx 영향 계획
+
+해당 없음.
