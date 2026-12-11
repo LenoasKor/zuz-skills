@@ -1,6 +1,6 @@
 # Task 8 · Pack · 008 — Pack 008 — 기록에 사용자 요청 원문과 작업 중 바뀐 요청을 남기는 규칙
 
-상태: planned
+상태: in_progress
 
 Task Category: pack
 
