@@ -5,7 +5,7 @@
 | 상태 | 개수 | 비고 |
 | --- | ---: | --- |
 | `backlog` | 0 | 없음 |
-| `planned` | 1 | Task 6 |
+| `planned` | 2 | Task 6, Task 9 |
 | `in_progress` | 3 | Task 1, Task 2, Task 4 |
 | `blocked` | 0 | 없음 |
 | `postponed` | 0 | 없음 |
@@ -28,3 +28,4 @@
 | [6 Pack 006 — Showcase 연결 프로젝트에만 설치되는 작업본 테스트 빌드 가이드 모듈과 audience 판정](task_6_pack_006_showcase_guide_module_audience_check.md) | `planned` | `P1 planned-next` | Decal Pack, portable installer, Showcase, module audience | Showcase 연결 파일이 있는 프로젝트에만 작업본 테스트 빌드 가이드를 설치하고, 외부 설치기가 모듈 audience를 판정해 조건이 맞지 않는 모듈을 설치하지 않게 한다. |
 | [7 Pack 007 — 설치 규약의 짧은 입구와 작업별 스킬 안내](task_7_pack_007_conditional_pack_guidance.md) | `development_complete` | `P0 active` | Decal Pack, ITS skills, installer | 쉬운 설명과 권한 보호를 유지하면서 기본 지침은 짧게, 상세는 필요한 기능별로 읽게 합니다. |
 | [8 Pack 008 — Pack 008 — 기록에 사용자 요청 원문과 작업 중 바뀐 요청을 남기는 규칙](task_8_pack_008_user_request_record_rule.md) | `development_complete` | `P0 active` | Decal Pack, ITS policy, ITS skills | Pack 설치 프로젝트의 AI가 기록을 시작한 사용자 요청 원문과 작업 중 더하거나 바꾼 요청을 같은 기록에 남기게 합니다. |
+| [9 Pack 009 — 공통 스킬과 설치 안내에 ITS 신규 발급 커밋의 자동 승인 범위 명시](task_9_pack_009_its_registration_commit_scope.md) | `planned` | `P1 active` | Decal Pack, zuz ITS | 공통 스킬과 설치 안내에서 요청 범위의 ITS 신규 발급에 필요한 로컬 커밋만 함께 허용합니다. |
