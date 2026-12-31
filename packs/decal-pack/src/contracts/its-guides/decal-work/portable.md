@@ -1,5 +1,7 @@
 ## Portable writer
 
+For a new record required by the user’s request, the installed tracking policy covers the official writer’s single local registration commit. Verify the preview and use the same intent digest without a separate approval question. Respect explicit restrictions and Host denials. This authority excludes implementation commits and subsequent lifecycle steps.
+
 When the repository ships `contracts/task-work-bug/its-register.mjs`, use it instead of hand-writing a record (see Capability-resolved registration; never name a contract version yourself). The
 dry-run returns no final ID. From a linked feature or detached worktree, the broker locates the one
 existing canonical `main`/`master` worktree and runs the unchanged ticket writer there. It never switches,

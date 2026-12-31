@@ -3,6 +3,7 @@
   "fixtureId": "primer-embedded-v1",
   "consumer": "primer",
   "requiredCases": [
+    "requested-its-registration-includes-only-the-writer-local-commit",
     "pack-is-recommended-but-not-preselected",
     "preview-includes-release-digest-and-relative-paths",
     "preview-stage-and-first-commit-use-identical-bytes",

@@ -2,7 +2,7 @@
 name: decal-work
 description: Register and manage a bounded Work item when independent tracking is needed or explicitly requested. First check small-change exemptions and existing records; commit, push, and verification steps alone do not need Work.
 metadata:
-  version: "1.17.0"
+  version: "1.17.1"
   portable: true
 ---
 
@@ -16,22 +16,25 @@ Read `contracts/its-tracking-policy.md` from the verified project root before pr
 
 ## Repository authority boundary
 
-Treat the Git root containing the invocation context as the only active project. A mention, link,
-dependency, companion repository, contract source, or shared Pack does not authorize access to another
-project. Before reading another project's contents beyond a root/product-identity probe, running a command
+Treat the Git root containing the invocation context as the only active project. Links and shared contracts grant no access to another project.
+Before reading another project's contents beyond a root/product-identity probe, running a command
 there, or changing its files or Git state, obtain explicit current-user approval naming the repository root
 and allowed operation scope for the current task. Verify the approved root independently and follow that
-repository's own instructions. Commit, push, deploy, delete, and other external effects remain separate
+repository's own instructions. In that other repository, commit, push, deploy, delete, and other external effects remain separate
 authorities unless the approval explicitly includes them.
 
 ## Automatic bookkeeping and mandatory reporting
 
-Within the requested repository and task scope, an explicit user or repository automatic policy
-may authorize registration, factual Task updates and ordinary isolated commits without another
-approval question. Recheck the source revision, exact write-set and authority; preserve unrelated work.
-Dry-run digests bind the same validated input, not an invented user click. Without applicable authority,
-obtain it. This does not authorize another repository, registry initialization, installation, changed
-scope, lifecycle completion, Smoke facts, version settlement, push, merge or deployment.
+For new ITS records required by the user's request in the active repository, this policy authorizes
+the official writer's single local registration commit on the canonical default branch. Only the new
+records and required indexes are included. Do not ask separately or request a second commit.
+Honor explicit user and project restrictions and Host denials. Outside Decal, preview and bind the
+same intent with --approved-digest. A digest binds the input. Never report it as a user click.
+Recheck the source revision, exact write-set and authority. Preserve unrelated work.
+For factual updates, status changes and other commits, check for separate authority.
+Reuse an applicable explicit user or repository automatic policy.
+This grant excludes another repository, portable initialization, installation, pairing, implementation,
+lifecycle completion, Smoke facts, version settlement, push, merge or deployment.
 
 Use policy-authorized Native receipts directly. If an older host only offers a pending candidate,
 use the common interaction panel and its existing grant; never bypass Native through direct files or

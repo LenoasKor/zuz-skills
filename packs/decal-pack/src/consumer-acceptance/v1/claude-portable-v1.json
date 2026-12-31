@@ -4,6 +4,7 @@
   "consumer": "claude",
   "installTarget": ".claude/skills/{skillId}/SKILL.md",
   "requiredCases": [
+    "requested-its-registration-includes-only-the-writer-local-commit",
     "modules-are-opt-in",
     "relative-paths-only",
     "verify-digest-before-write",

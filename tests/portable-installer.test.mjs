@@ -118,6 +118,11 @@ test("installed Pack carries the runner for all providers and settles a Showcase
   assert.equal(preview.value.writeSet.includes(".decal/settlement-profile.json"), false);
   const installed = run(root, "--write", preview.value.installationPlanDigest, { providers, modules });
   assert.equal(installed.status, 0, installed.stdout);
+  for (const file of ["AGENTS.md", "CLAUDE.md"]) {
+    const rules = await readFile(path.join(root, file), "utf8");
+    assert.match(rules, /ITS 신규 발급.*등록 파일만 로컬 기본 브랜치에 커밋.*별도 승인 없이/);
+    assert.match(rules, /일반 커밋·상태 전환·정산·push·merge·배포 권한은 포함하지 않습니다/);
+  }
   const skillPaths = ["skills", ".claude/skills", ".gemini/skills", ".agents/skills"];
   for (const id of ["decal-task", "decal-work", "decal-bug", "decal-incident", "zuz-its", "decal-commit-ready", "decal-slice", "decal-slice-maintenance"]) {
     const file = packageValue.files.find((item) => item.sourcePath === `skills/agents/${id}/SKILL.md` || item.sourcePath === `generated/skills/${id}/SKILL.md`);
@@ -847,6 +852,7 @@ test("tracking policy comes from the verified package and upgrades locked legacy
     for (const entry of ["AGENTS.md", "CLAUDE.md"]) {
       const contents = await readFile(path.join(root, entry), "utf8");
       assert.ok(contents.includes(installed.trimEnd()));
+      assert.match(contents, /ITS 신규 발급.*별도 승인 없이/);
       assert.ok(contents.includes(`content-sha256: ${sha256(Buffer.from(installed.trimEnd()))}`));
       assert.doesNotMatch(contents, /Decal Pack 변경 등록 규칙/u);
     }

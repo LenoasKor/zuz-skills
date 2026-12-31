@@ -3,6 +3,7 @@
   "fixtureId": "jig-embedded-v1",
   "consumer": "jig",
   "requiredCases": [
+    "requested-its-registration-includes-only-the-writer-local-commit",
     "exact-release-and-digest-pinned-at-build",
     "pack-source-is-read-only",
     "task-work-bug-contract-fixtures-pass",

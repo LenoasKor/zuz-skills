@@ -2,7 +2,7 @@
 name: decal-incident
 description: Register and manage zuz ITS Incident tickets for real service interruption or quality degradation.
 metadata:
-  version: "1.9.0"
+  version: "1.9.1"
   portable: true
 ---
 
@@ -16,16 +16,20 @@ Read `contracts/its-tracking-policy.md` from the verified project root before pr
 
 ## Repository authority boundary
 
-Treat the Git root containing the invocation context as the only active project. Access to another repository requires explicit current-user approval naming its root and operation scope. Commit, push, deploy, delete, and settlement are separate authorities unless explicitly included.
+Treat the Git root containing the invocation context as the only active project. Access to another repository requires explicit current-user approval naming its root and operation scope. In that other repository, commit, push, deploy, delete, and settlement are separate authorities unless explicitly included.
 
 ## Automatic bookkeeping and mandatory reporting
 
-Within the requested repository and task scope, an explicit user or repository automatic policy
-may authorize registration, factual Task updates and ordinary isolated commits without another
-approval question. Recheck the source revision, exact write-set and authority; preserve unrelated work.
-Dry-run digests bind the same validated input, not an invented user click. Without applicable authority,
-obtain it. This does not authorize another repository, registry initialization, installation, changed
-scope, lifecycle completion, Smoke facts, version settlement, push, merge or deployment.
+For new ITS records required by the user's request in the active repository, this policy authorizes
+the official writer's single local registration commit on the canonical default branch. Only the new
+records and required indexes are included. Do not ask separately or request a second commit.
+Honor explicit user and project restrictions and Host denials. Outside Decal, preview and bind the
+same intent with --approved-digest. A digest binds the input. Never report it as a user click.
+Recheck the source revision, exact write-set and authority. Preserve unrelated work.
+For factual updates, status changes and other commits, check for separate authority.
+Reuse an applicable explicit user or repository automatic policy.
+This grant excludes another repository, portable initialization, installation, pairing, implementation,
+lifecycle completion, Smoke facts, version settlement, push, merge or deployment.
 
 Use policy-authorized Native receipts directly. If an older host only offers a pending candidate,
 use the common interaction panel and its existing grant; never bypass Native through direct files or

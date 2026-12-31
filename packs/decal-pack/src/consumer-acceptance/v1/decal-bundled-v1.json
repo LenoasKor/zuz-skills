@@ -3,6 +3,7 @@
   "fixtureId": "decal-bundled-v1",
   "consumer": "decal",
   "requiredCases": [
+    "requested-its-registration-includes-only-the-writer-local-commit",
     "exact-release-and-digest-pinned-at-build",
     "offline-bundled-install-remains-available",
     "online-revocation-blocks-new-install",

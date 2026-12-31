@@ -1,5 +1,7 @@
 ## Portable writer
 
+For a new record required by the user’s request, the installed tracking policy covers the official writer’s single local registration commit. Verify the preview and use the same intent digest without a separate approval question. Respect explicit restrictions and Host denials. This authority excludes implementation commits and subsequent lifecycle steps.
+
 Outside Decal, register through the stable entry `contracts/task-work-bug/its-register.mjs`, which resolves the `register-incident` capability (the Incident-only main-authority profile) and validates its manifest and dependencies before running it; never name a contract version yourself. It preserves the v9 semantic intent while allowing a
 linked feature or detached worktree to request registration. First preview the semantic candidate; the final `INC-<number>`
 identity remains pending until the authorized writer runs:
@@ -9,7 +11,7 @@ node contracts/task-work-bug/its-register.mjs --kind ticket \
   --root . --intent /path/to/approved-intent.json --dry-run
 ```
 
-Only after applicable user authority or explicit repository automatic policy authorizes that exact scope, write the same intent with the returned digest. The digest binds the same authorized semantic intent; it is not evidence of a human click or a new permission grant:
+For that authorized scope, write the same intent with the returned digest. The digest binds the same authorized semantic intent; it is not evidence of a human click or a new permission grant:
 
 ```sh
 node contracts/task-work-bug/its-register.mjs --kind ticket \

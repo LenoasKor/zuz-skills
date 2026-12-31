@@ -42,3 +42,27 @@ test("user request text rule is in the policy, the short entry and every record 
     assert.match(text, /`사용자 요청 원문` rule of `contracts\/its-tracking-policy\.md`/, id);
   }
 });
+
+test("required registration includes only the writer commit across all ITS entry points", () => {
+  const read = file => readFileSync(join(source, file), "utf8");
+  const policy = read("contracts/its-tracking-policy.md");
+  assert.match(policy, /새 Task·Work·Bug·Incident는 등록을 따로 지시하지 않아도/);
+  assert.match(policy, /같은 저장소의 정본 기본 브랜치.*등록 전용 로컬 커밋 한 건/);
+  assert.match(policy, /사용자 제한·프로젝트 제한·호스트 거절/);
+  assert.match(policy, /수동 커밋, 구현 변경, 후속 상태 전환·완료·정산/);
+  for (const id of ["zuz-its", "decal-task", "decal-work", "decal-bug", "decal-incident"]) {
+    const text = read(`skills/agents/${id}/SKILL.md`);
+    assert.match(text, /single local registration commit on the canonical default branch/);
+    assert.match(text, /Do not ask separately or request a second commit/);
+    assert.match(text, /Honor explicit user and project restrictions and Host denials/);
+    assert.doesNotMatch(text, /plain-text approval flow/);
+    if (id !== "zuz-its") {
+      const guide = read(`contracts/its-guides/${id}/portable.md`);
+      assert.match(guide, /without a separate approval question/);
+      assert.match(guide, /--approved-digest/);
+    }
+  }
+  for (const name of ["slice", "decal-slice-maintenance"]) {
+    assert.match(read(`skills/prompts/${name}.md`), /등록 파일만 로컬 커밋하는 단계까지 별도 승인 없이/);
+  }
+});
