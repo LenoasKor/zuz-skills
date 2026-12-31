@@ -1,6 +1,6 @@
 # Task 9 · Pack · 009 — 공통 스킬과 설치 안내에 ITS 신규 발급 커밋의 자동 승인 범위 명시
 
-상태: in_progress
+상태: development_complete
 
 Task Category: pack
 
